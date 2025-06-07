@@ -55,11 +55,13 @@ Set-Cookie: token=eyJh...
 ```
 ---
 
+
+
 ## 유저 정보 확인
 ### 기본 정보
 |메서드|URL|권한|
 |----|---|---|
-|GET|`/login/check`|USER,ADMIN|
+|GET|`/login/check`|USER, ADMIN|
 
 로그인한 유저의 정보를 확인하는 API입니다. id와 함께 파라미터를 JSON 형태로 담아 요청하면 응답 본문으로 JSON 객체에 로그인 완료 메시지, 유저 정보를 응답합니다.
 
@@ -107,11 +109,12 @@ HTTP/1.1 200
 ```
 ---
 
+
 ## 로그아웃
 ### 기본 정보
 |메서드|URL|권한|
 |----|---|---|
-|POST|`/logout`|USER,ADMIN|
+|POST|`/logout`|USER, ADMIN|
 
 로그아웃 API입니다. 헤더로 토큰을 담아 요청하면 로그아웃 완료 메시지와 함께 응답합니다.
 
@@ -144,6 +147,8 @@ HTTP/1.1 200
 }
 ```
 ---
+
+
 
 # 유저
 ## 회원가입
@@ -209,6 +214,7 @@ HTTP/1.1 201
 ```
 ---
 
+
 ## 모든 멤버 조회
 ### 기본 정보
 |메서드|URL|권한|
@@ -262,9 +268,6 @@ HTTP/1.1 200
 
 
 
-
-
-
 # 예약 시간
 ## 생성
 ### 기본 정보
@@ -281,9 +284,9 @@ HTTP/1.1 200
 |Content-Type|`Content-Type: application/json`으로 body가 json임을 명시|O|
 
 #### Body
-|이름|타입|필수|
+|이름|타입|설명|필수|
 |---|---|---|
-|startAt|LocalTime|O|
+|startAt|LocalTime|예약 시간|O|
 
 ### 응답
 #### Body
@@ -324,8 +327,6 @@ HTTP/1.1 201
 ---
 
 
-
-
 ## 모든 예약 시간 조회
 ### 기본 정보
 |메서드|URL|권한|
@@ -335,7 +336,7 @@ HTTP/1.1 201
 모든 예약 시간을 조회하는 API입니다.
 
 ### 요청
-아무 값도 필요하지 않습니다.
+요청에 포함되는건 없습니다.
 
 ### 응답
 #### Body
@@ -354,7 +355,7 @@ HTTP/1.1 201
 ### 예제
 #### 요청
 ```bash
-curl http://${server_ip}:8080/times
+curl -X GET http://${server_ip}:8080/times
 ```
 
 #### 응답
@@ -372,8 +373,6 @@ HTTP/1.1 200
 ---
 
 
-
-
 ## 예약 시간 삭제
 ### 기본 정보
 |메서드|URL|권한|
@@ -384,9 +383,9 @@ HTTP/1.1 200
 
 ### 요청
 #### Body
-|이름|타입|필수|
-|---|---|---|
-|id|Long|O|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|id|Long|예약 시간 id|O|
 
 ### 응답
 응답에 포함되는건 없습니다.
@@ -404,12 +403,6 @@ HTTP/1.1 204
 ---
 
 
-
-
-
-
-
-
 ## 예약 가능 시간 조회
 ### 기본 정보
 |메서드|URL|권한|
@@ -420,10 +413,10 @@ HTTP/1.1 204
 
 ### 요청
 #### Query Parameter
-|이름|타입|필수|
-|---|---|---|
-|date|LocalDate|O|
-|themeId|Long|O|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|date|LocalDate|예약하고자 하는 날짜|O|
+|themeId|Long|예약하고자 하는 테마 id|O|
 
 ### 응답
 #### Body
@@ -460,8 +453,6 @@ HTTP/1.1 200
 }
 ```
 ---
-
-
 
 
 
@@ -532,8 +523,6 @@ HTTP/1.1 201
 ---
 
 
-
-
 ## 모든 테마 조회
 ### 기본 정보
 |메서드|URL|권한|
@@ -592,8 +581,6 @@ HTTP/1.1 200
 ---
 
 
-
-
 ## 테마 삭제
 ### 기본 정보
 |메서드|URL|권한|
@@ -604,9 +591,9 @@ HTTP/1.1 200
 
 ### 요청
 #### Body
-|이름|타입|필수|
-|---|---|---|
-|id|Long|O|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|id|Long|삭제하고자 하는 테마 id|O|
 
 ### 응답
 응답에 포함되는건 없습니다.
@@ -622,12 +609,6 @@ curl -X DELETE http://${server_ip}:8080/themes/1
 HTTP/1.1 204
 ```
 ---
-
-
-
-
-
-
 
 
 ## 인기 테마 조회
@@ -689,8 +670,6 @@ HTTP/1.1 200
 
 
 
-
-
 # 예약 대기
 ## 생성
 ### 기본 정보
@@ -713,7 +692,6 @@ HTTP/1.1 200
 |date|LocalDate|예약 날짜|O|
 |timeId|Long|예약 시간 id|O|
 |themeId|Long|테마 id|O|
-
 
 ### 응답
 #### Body
@@ -763,10 +741,6 @@ HTTP/1.1 201
 ---
 
 
-
-
-
-
 ## 삭제
 ### 기본 정보(유저)
 |메서드|URL|권한|
@@ -781,7 +755,7 @@ HTTP/1.1 201
 |---|---|---|
 |Cookie|`Cookie: token=...` 형식으로 토큰을 담아야 합니다.|O|
 
-#### Query Parameter
+#### Path Parameter
 |이름|타입|설명|필수|
 |---|---|---|---|
 |id|Long|대기 예약 id|O|
@@ -815,7 +789,7 @@ HTTP/1.1 204
 |---|---|---|
 |Cookie|`Cookie: token=...` 형식으로 토큰을 담아야 합니다.|O|
 
-#### Query Parameter
+#### Path Parameter
 |이름|타입|설명|필수|
 |---|---|---|---|
 |id|Long|대기 예약 id|O|
@@ -835,9 +809,6 @@ curl -X DELETE http://${server_ip}:8080/admin/reservations/waitings/{id} \
 HTTP/1.1 204
 ```
 ---
-
-
-
 
 
 ## 모든 대기 예약 조회
@@ -948,10 +919,9 @@ curl -X DELETE http://${server_ip}:8080/admin/reservations/waitings \
 
 
 
-
 # 예약
 ## 생성
-### 기본 정보
+### 기본 정보(유저)
 |메서드|URL|권한|
 |----|---|---|
 |POST|`/reservations`|USER|
@@ -966,15 +936,15 @@ curl -X DELETE http://${server_ip}:8080/admin/reservations/waitings \
 |Cookie|`Cookie: token=...` 형식으로 토큰을 담아야 합니다.|O|
 
 #### Body
-|이름|타입|필수|
-|---|---|---|
-|date|LocalDate|O|
-|timeId|Long|O|
-|themeId|Long|O|
-|paymentKey|String|O|
-|orderId|String|O|
-|amount|Long|O|
-|paymentType|String|O|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|date|LocalDate|예약하고자 하는 날짜|O|
+|timeId|Long|예약하고자 하는 시간의 id|O|
+|themeId|Long|예약하고자 하는 테마의 id|O|
+|paymentKey|String|외부 PG사(토스)로부터 받은 paymentKey|O|
+|orderId|String|서버에서 저장하는 결제 id|O|
+|amount|Long|결제하고자 하는 총액|O|
+|paymentType|String|결제 수단의 타입|O|
 
 ### 응답
 #### Body
@@ -1040,9 +1010,8 @@ HTTP/1.1 201
 ---
 
 
-
 ## 생성
-### 기본 정보
+### 기본 정보(어드민)
 |메서드|URL|권한|
 |----|---|---|
 |POST|`/admin/reservations`|ADMIN|
@@ -1057,12 +1026,12 @@ HTTP/1.1 201
 |Cookie|`Cookie: token=...` 형식으로 토큰을 담아야 합니다.|O|
 
 #### Body
-|이름|타입|필수|
-|---|---|---|
-|date|LocalDate|O|
-|timeId|Long|O|
-|themeId|Long|O|
-|memberId|Long|O|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|date|LocalDate|예약하고자 하는 날짜|O|
+|timeId|Long|예약하고자 하는 시간 id|O|
+|themeId|Long|예약하고자 하는 테마 id|O|
+|memberId|Long|예약하고자 하는 멤버 id|O|
 
 ### 응답
 #### Body
@@ -1123,7 +1092,6 @@ HTTP/1.1 201
 }
 ```
 ---
-
 
 
 ## 내 예약 조회
@@ -1194,8 +1162,6 @@ HTTP/1.1 200
 ---
 
 
-
-
 ## 삭제
 ### 기본 정보(유저)
 |메서드|URL|권한|
@@ -1230,8 +1196,6 @@ curl -X DELETE http://${server_ip}:8080/reservations/{id} \
 HTTP/1.1 204
 ```
 ---
-
-
 
 ### 기본 정보(어드민)
 |메서드|URL|권한|
@@ -1268,10 +1232,6 @@ HTTP/1.1 204
 ---
 
 
-
-
-
-
 ## 예약 검색
 ### 기본 정보
 |메서드|URL|권한|
@@ -1287,12 +1247,12 @@ HTTP/1.1 204
 |Cookie|`Cookie: token=...` 형식으로 토큰을 담아야 합니다.|O|
 
 #### Query Parameter
-|이름|타입|필수|
-|---|---|---|
-|themeId|Long|X|
-|memberId|Long|X|
-|from|LocalDate|X|
-|to|LocalDate|X|
+|이름|타입|설명|필수|
+|---|---|---|---|
+|themeId|Long|검색할 테마의 id|X|
+|memberId|Long|검색할 멤버의 id|X|
+|from|LocalDate|검색할 날짜 범위의 시작 날짜 (포함)|X|
+|to|LocalDate|검색할 날짜 범위의 끝 날짜 (포함)|X|
 
 ### 응답
 #### Body
